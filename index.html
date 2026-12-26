@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Open in Gmail</title>
+<body style="font:18px -apple-system,sans-serif;text-align:center;padding:30vh 24px"><p id="m">Opening Gmail…</p><a id="g"></a>
+<script>
+// Only a Gmail thread id and an address get through. The part after # never leaves the phone.
+const q=new URLSearchParams(location.hash.slice(1).replace(/\+/g,"%2B")),t=q.get("t")||"",a=q.get("a")||"";
+if(/^thread-(f:\d{1,20}|a:r-?\d{1,20})$/.test(t)&&/^[\w.%+-]+@[\w.-]+$/.test(a)){
+g.href="googlegmail://conversation/?conversationID="+t+"&account="+encodeURIComponent(a).replace("%40","@");
+g.textContent="Open in Gmail";location.replace(g.href)}else m.textContent="No email in this link."
+</script>
